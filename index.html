@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SoftPower Connections</title>
+<meta name="claude:search" content="Sitio web de SoftPower Connections, empresa de Jennyfer Salvo. Portada con banner y páginas de Voces Globales (speakers), Narrativa y Talleres, Consultoría Estratégica (scouting tecnológico y soft landing), más un formulario de contacto. Áreas a todo color tomadas del logo y fotos recortadas por un gran aro.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Voces Globales, narrativa y talleres, scouting tecnológico y soft landing para América Latina.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="ancho">
+    <a class="logo" href="#inicio"><img src="img/logo.png" alt="SoftPower Connections, inicio" width="150" height="62"></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#inicio" style="--c:var(--marino)">Inicio</a>
+      <a href="#voces-globales" style="--c:var(--celeste)">Voces Globales</a>
+      <a href="#narrativa-y-talleres" style="--c:var(--rojo)">Narrativa y Talleres</a>
+      <a href="#consultoria-estrategica" style="--c:var(--violeta)">Consultoría Estratégica</a>
+    </nav>
+    <button class="boton" data-contacto>Contacto</button>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<!-- ================= INICIO ================= -->
+<div data-pagina="inicio">
+  <section class="banners" aria-label="Destacados">
+    <div class="pista" id="banners"></div>
+    <div class="control-banners" id="control-banners" hidden>
+      <button class="redondo" id="banner-antes" aria-label="Banner anterior">‹</button>
+      <button class="redondo" id="banner-pausa">Pausar</button>
+      <button class="redondo" id="banner-despues" aria-label="Banner siguiente">›</button>
+    </div>
+  </section>
+
+  <nav class="puertas" aria-label="Áreas de SoftPower">
+    <a class="celeste" href="#voces-globales"><span data-aro></span><h2>Voces Globales</h2><p>Expertos internacionales en ciencia, tecnología y liderazgo, en escenarios de América Latina.</p></a>
+    <a class="rojo" href="#narrativa-y-talleres"><span data-aro></span><h2>Narrativa y Talleres</h2><p>Charlas y talleres con Jennyfer Salvo para líderes que necesitan explicar, convencer y movilizar.</p></a>
+    <a class="violeta" href="#consultoria-estrategica"><span data-aro></span><h2>Consultoría Estratégica</h2><p>Scouting tecnológico para encontrar lo que necesitas y soft landing para entrar a nuevos mercados.</p></a>
+  </nav>
+
+  <section class="mitades" aria-labelledby="t-jennyfer">
+    <img src="img/jennyfer.jpg" alt="Retrato de Jennyfer Salvo Cofman" loading="lazy" width="1800" height="1200">
+    <div>
+      <h2 id="t-jennyfer">Jennyfer Salvo conecta a quienes saben con quienes deciden</h2>
+      <p>Periodista, fundadora y CEO de SoftPower. Su experiencia en comercio exterior, diplomacia pública y comunicación estratégica es el puente entre líderes globales, talento latinoamericano y nuevas oportunidades de negocio.</p>
+      <a class="boton" href="#narrativa-y-talleres">Ver sus charlas y talleres</a>
+    </div>
+  </section>
+</div>
+
+<!-- ================= 1. VOCES GLOBALES ================= -->
+<div data-pagina="voces-globales" class="campo-celeste" style="--c:var(--celeste)" hidden>
+  <section class="hero">
+    <div class="hero-foto"><img src="img/voces.jpg" alt="Noam Shomron en el escenario durante una charla"></div>
+    <div class="arco" data-arco="pagina"></div>
+    <div class="ancho"><div class="texto">
+      <h1>Voces Globales</h1>
+      <p>Llevamos a tu empresa, universidad o encuentro a especialistas que están cambiando la ciencia, la tecnología y la forma de liderar.</p>
+      <button class="boton" data-contacto="Me interesa invitar a un speaker de Voces Globales.">Invitar a un speaker</button>
+    </div></div>
+  </section>
+
+  <section class="ancho balance"><p>Desde 2023 sumamos más de <b>140 encuentros</b> y <b>300 horas</b> de conocimiento compartido, ante <b>150.000 personas</b> en <b>7 países</b> de América Latina.</p></section>
+
+  <section aria-labelledby="t-mois">
+    <div class="mitades">
+    <img src="img/mois-navon.jpg" alt="Mois Navon durante una presentación" loading="lazy" width="1600" height="1069">
+    <div>
+      <h2 id="t-mois">Mois Navon, ética que conecta con la vida real</h2>
+      <p>Ingeniero y filósofo. Como ingeniero jefe de Mobileye diseñó el chip base de los autos autónomos, hoy presente en más de 200 millones de vehículos. Dirige la Cátedra de Ética en Inteligencia Artificial de la Universidad Bar Ilan.</p>
+      <ul class="lista">
+        <li>El impacto de los autos autónomos en las ciudades</li>
+        <li>Los dilemas éticos de la inteligencia artificial</li>
+        <li>Innovación con propósito</li>
+      </ul>
+      <button class="boton" data-contacto="Me interesa invitar a Mois Navon.">Invitar a Mois Navon</button>
+    </div>
+    </div>
+    <div class="ancho clips">
+      <figure><video src="video/navon-clip1.mp4" poster="video/navon-clip1.jpg" controls playsinline preload="none" aria-label="Mois Navon: salvar vidas y perder empleos"></video><figcaption>Salvar vidas y perder empleos</figcaption></figure>
+      <figure><video src="video/navon-clip2.mp4" poster="video/navon-clip2.jpg" controls playsinline preload="none" aria-label="Mois Navon: mejorar la medicina o volvernos tontos"></video><figcaption>Mejorar la medicina o volvernos tontos</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ancho seccion" aria-labelledby="t-speakers">
+    <div class="titulo-filtro">
+      <h2 id="t-speakers">Todas las voces</h2>
+      <div class="filtro" id="filtro" role="group" aria-label="Filtrar por tema"></div>
+    </div>
+    <ul class="speakers" id="speakers"></ul>
+  </section>
+</div>
+
+<!-- ================= 2. NARRATIVA Y TALLERES ================= -->
+<div data-pagina="narrativa-y-talleres" class="campo-rojo" style="--c:var(--rojo)" hidden>
+  <section class="hero">
+    <div class="hero-foto"><img src="img/narrativa.jpg" alt="Jennyfer Salvo, de brazos cruzados"></div>
+    <div class="arco" data-arco="pagina"></div>
+    <div class="ancho"><div class="texto">
+      <h1>Narrativa y Talleres</h1>
+      <p>Jennyfer Salvo ayuda a líderes y organizaciones a construir relatos claros, confiables y movilizadores. En español o inglés, presencial u online.</p>
+      <button class="boton" data-contacto="Me interesa una charla o taller con Jennyfer Salvo.">Consultar disponibilidad</button>
+    </div></div>
+  </section>
+
+  <section class="ancho seccion formatos" aria-labelledby="t-formatos">
+    <div class="jornada" id="jornada"></div>
+    <div>
+      <h2 id="t-formatos">Una hora, tres o el día completo</h2>
+      <ul>
+      <li data-formato="1">
+        <h3>Liderar en la incertidumbre</h3><p class="tipo">Charla de 1 hora</p>
+        <p>Una mirada global (IA, geopolítica, reputación) y cómo comunican los líderes cuando nadie tiene todas las respuestas. Incluye preguntas del público.</p>
+        <button class="enlace" data-contacto="Me interesa la charla de 1 hora, Liderar en la incertidumbre.">Pedir esta charla</button>
+      </li>
+      <li data-formato="3">
+        <h3>Narrativa pública</h3><p class="tipo">Taller de 3 horas</p>
+        <p>El método de Marshall Ganz aplicado a tu organización, con ejercicios guiados. Cada participante sale con su relato.</p>
+        <button class="enlace" data-contacto="Me interesa el taller de 3 horas, Narrativa pública.">Pedir este taller</button>
+      </li>
+      <li data-formato="8">
+        <h3>Del relato al escenario</h3><p class="tipo">Taller intensivo de 8 horas</p>
+        <p>El método completo más práctica frente a público, grabación en video y retroalimentación individual, en grupos reducidos.</p>
+        <button class="enlace" data-contacto="Me interesa el taller de 8 horas, Del relato al escenario.">Pedir este taller</button>
+      </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="franja metodo" aria-labelledby="t-metodo"><div class="ancho">
+    <div class="intro"><h2 id="t-metodo">Tres historias que mueven a las personas</h2>
+    <p>Un relato que moviliza une la cabeza que piensa, el corazón que siente y las manos que hacen.</p></div>
+    <ol>
+      <li><h3>Historia del yo</h3><p>Por qué tú. Los momentos que explican tus valores y te dan autoridad para hablar.</p></li>
+      <li><h3>Historia del nosotros</h3><p>Lo que compartimos. Las experiencias que convierten a una audiencia en comunidad.</p></li>
+      <li><h3>Historia del ahora</h3><p>Por qué hoy. El desafío urgente, la decisión y la acción concreta que pides.</p></li>
+    </ol>
+  </div></section>
+
+  <section aria-labelledby="t-quien">
+    <div class="mitades al-reves">
+    <img src="img/jennyfer-ciudad.jpg" alt="Jennyfer Salvo frente a un edificio de vidrio" loading="lazy" width="710" height="1440">
+    <div>
+      <h2 id="t-quien">Quién está frente a la sala</h2>
+      <p>Jennyfer empezó haciendo preguntas como periodista en El Mercurio y TVN. Después aprendió a contar un país entero: fue agregada de prensa y cultura de Chile en Perú, directora de comunicaciones de Imagen de Chile y subdirectora de ProChile.</p>
+      <p>Se formó en narrativa pública con Marshall Ganz, de Harvard, y escribe cada semana <i>Conciencia Artificial</i>, sobre el factor humano en tiempos de IA.</p>
+      <blockquote>Informar es transferir datos. Comunicar es mover a alguien de un lugar a otro.</blockquote>
+      <a class="boton linea" href="https://www.linkedin.com/in/jennyfersalvo">Conectar en LinkedIn</a>
+    </div>
+    </div>
+    <dl class="ancho trayectoria">
+      <div><dt>años comunicando desde el periodismo, la diplomacia y la empresa</dt><dd>+30</dd></div>
+      <div><dt>presidentes de Chile con quienes ha trabajado</dt><dd>4</dd></div>
+      <div><dt>países donde ha llevado proyectos</dt><dd>+35</dd></div>
+      <div><dt>Top Voice Favikon Iberoamérica en ética y gobernanza tecnológica</dt><dd>#8</dd></div>
+    </dl>
+  </section>
+</div>
+
+<!-- ================= 3. CONSULTORÍA ESTRATÉGICA ================= -->
+<div data-pagina="consultoria-estrategica" class="campo-violeta" style="--c:var(--violeta)" hidden>
+  <section class="hero">
+    <div class="hero-foto"><img src="img/consultoria.jpg" alt="Mapa con conexiones entre Chile y otros países"></div>
+    <div class="arco" data-arco="pagina"></div>
+    <div class="ancho"><div class="texto">
+      <h1>Consultoría Estratégica</h1>
+      <p>Te ayudamos a encontrar la tecnología que tu empresa necesita y a llegar a los mercados donde quieres crecer.</p>
+      <div class="botones"><button class="boton" data-ir="scouting">Scouting tecnológico</button><button class="boton" data-ir="soft-landing">Soft landing</button></div>
+    </div></div>
+  </section>
+
+  <section class="ancho seccion" id="scouting" aria-labelledby="t-scouting">
+    <div class="intro">
+      <h2 id="t-scouting">Scouting tecnológico</h2>
+      <p>Hay más tecnología disponible que tiempo para evaluarla. Buscamos por ti en nuestra red internacional de expertos, empresas y centros de investigación, y te acompañamos hasta que la solución esté en uso.</p>
+    </div>
+    <ul class="caminos">
+      <li><h3>Encontrar la tecnología</h3><p>Partimos por tu desafío, no por una herramienta. Comparamos opciones, desde inteligencia artificial y automatización hasta soluciones para tu industria, y te presentamos a quienes las desarrollan.</p></li>
+      <li><h3>Capacitar a tu equipo</h3><p>Preparamos a las personas para entender, elegir y aplicar nuevas tecnologías, con talleres y sesiones a cargo de especialistas.</p></li>
+    </ul>
+    <h3 class="subtitulo">Cómo trabajamos</h3>
+    <ol class="proceso">
+      <li><h4>Desafío</h4><p>Definimos contigo qué necesita resolver la empresa.</p></li>
+      <li><h4>Búsqueda</h4><p>Exploramos tecnologías y proveedores en distintos países.</p></li>
+      <li><h4>Conexión</h4><p>Te presentamos las mejores opciones y a sus equipos.</p></li>
+      <li><h4>Puesta en marcha</h4><p>Acompañamos la prueba, la adopción y la capacitación.</p></li>
+    </ol>
+    <div class="carrusel" data-fotos="scouting">
+      <div class="carrusel-titulo"><h3>En terreno</h3><div>
+        <button class="redondo" data-paso="-1" aria-label="Foto anterior">‹</button>
+        <button class="redondo" data-paso="1" aria-label="Foto siguiente">›</button>
+      </div></div>
+      <ul tabindex="0" aria-label="Fotos"></ul>
+    </div>
+    <button class="boton" data-contacto="Me interesa el scouting tecnológico.">Consultar por scouting tecnológico</button>
+  </section>
+
+  <section class="campo-verde" id="soft-landing" aria-labelledby="t-soft"><div class="ancho seccion">
+    <div class="intro">
+      <h2 id="t-soft">Soft landing</h2>
+      <p>Conectamos empresas entre sí y las apoyamos en su llegada a un país nuevo, con contactos, información y compañía en terreno.</p>
+    </div>
+    <ul class="rutas">
+      <li><h3>De Chile a nuevos mercados</h3><div class="ruta" aria-hidden="true"><span>Tu empresa</span><i></i><span>Nuevos mercados</span></div><p>Para empresas chilenas que quieren vender, asociarse o instalarse en otro país.</p></li>
+      <li><h3>Del extranjero a Chile</h3><div class="ruta" aria-hidden="true"><span>Empresa extranjera</span><i></i><span>Mercado chileno</span></div><p>Para empresas de otros países que buscan clientes, socios o una primera operación en Chile.</p></li>
+    </ul>
+    <h3 class="subtitulo">En qué te apoyamos</h3>
+    <ul class="lista apoyos">
+      <li>Estudios de mercado antes de decidir</li>
+      <li>Reuniones con clientes, socios y distribuidores</li>
+      <li>Ruedas de negocios y misiones comerciales</li>
+      <li>Acompañamiento en la llegada al país</li>
+    </ul>
+    <div class="carrusel" data-fotos="softLanding">
+      <div class="carrusel-titulo"><h3>En terreno</h3><div>
+        <button class="redondo" data-paso="-1" aria-label="Foto anterior">‹</button>
+        <button class="redondo" data-paso="1" aria-label="Foto siguiente">›</button>
+      </div></div>
+      <ul tabindex="0" aria-label="Fotos"></ul>
+    </div>
+    <button class="boton" data-contacto="Me interesa el servicio de soft landing.">Consultar por soft landing</button>
+  </div></section>
+</div>
+
+<!-- ================= CONTACTO (en todas las páginas) ================= -->
+<section class="contacto" id="contacto" aria-labelledby="t-contacto"><div class="ancho">
+  <div>
+    <h2 id="t-contacto">Conversemos sobre lo que tienes en mente</h2>
+    <p>Cuéntanos qué evento, equipo o desafío quieres mover.</p>
+    <p class="datos"><a href="mailto:comunicaciones@softpower.cl">comunicaciones@softpower.cl</a><a href="tel:+56995991388">+56 9 9599 1388</a></p>
+  </div>
+  <form id="formulario" novalidate>
+    <label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required>
+    <label for="f-correo">Correo</label><input id="f-correo" name="correo" type="email" autocomplete="email" required>
+    <label for="f-comentario">Comentario</label><textarea id="f-comentario" name="comentario" rows="4" required></textarea>
+    <button class="boton">Enviar</button>
+    <p id="f-estado" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer class="pie"><div class="ancho">
+  <img src="img/logo.png" alt="SoftPower Connections" width="150" height="62">
+  <nav aria-label="Pie de página">
+    <a href="#inicio">Inicio</a><a href="#voces-globales">Voces Globales</a><a href="#narrativa-y-talleres">Narrativa y Talleres</a><a href="#consultoria-estrategica">Consultoría Estratégica</a>
+  </nav>
+  <nav aria-label="Redes"><a href="https://www.linkedin.com/in/jennyfersalvo">LinkedIn</a><a href="https://www.instagram.com/softpowerc">Instagram</a></nav>
+  <p>© 2026 SoftPower Connections</p>
+</div></footer>
+
+<dialog id="ficha" aria-labelledby="ficha-nombre">
+  <button class="cerrar" id="ficha-cerrar" aria-label="Cerrar">×</button>
+  <img id="ficha-foto" alt="" width="560" height="700">
+  <div>
+    <h2 id="ficha-nombre"></h2><p class="lema" id="ficha-lema"></p><p id="ficha-bio"></p>
+    <h3>Temas que aborda</h3><ul class="lista" id="ficha-charlas"></ul>
+    <button class="boton" id="ficha-invitar"></button>
+  </div>
+</dialog>
+
+<script src="contenido.js"></script>
+<script src="sitio.js"></script>
+</body>
+</html>
