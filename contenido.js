@@ -6,9 +6,11 @@
    ============================================================ */
 const CONTENIDO = {
 
-  /* Dirección del servicio que convierte el formulario en un correo.
-     PENDIENTE: vacío = el formulario se ve, pero no envía nada. */
-  destinoFormulario: '',
+  /* Clave de Web3Forms, el servicio que convierte el formulario en un correo.
+     El correo que recibe los mensajes se elige al crear la clave en web3forms.com.
+     La clave puede ser pública: solo sirve para escribir a ese correo.
+     PENDIENTE: vacía = el formulario se ve, pero no envía nada. */
+  claveFormulario: '',
 
   /* Con un banner, la portada queda fija. Con dos o más, avanza sola. */
   segundosPorBanner: 8,
@@ -18,8 +20,8 @@ const CONTENIDO = {
       descripcion: 'Mois Navon y Jennyfer Salvo conversan en un escenario sobre ética e inteligencia artificial',
       titulo: 'Conexiones que transforman',
       texto: 'Un puente entre ética, innovación y negocios globales. Traemos el mundo a América Latina y conectamos dentro de la región.',
-      boton: 'Conoce Voces Globales',
-      enlace: '#voces-globales',
+      boton: '', /* vacío = sin botón */
+      enlace: '',
     },
   ],
 
@@ -27,19 +29,19 @@ const CONTENIDO = {
      no se debe cortar en el celular: '50% 50%' es el centro. */
   fotos: {
     scouting: [
-      { imagen: 'img/consultoria/scouting-2.jpg', ancho: 1800, alto: 1013, encuadre: '92% 50%', pie: 'Visita a COSCO Shipping Ports Chancay, en Perú',
+      { imagen: 'img/consultoria/scouting-2.jpg', ancho: 1800, alto: 1013, encuadre: '92% 50%',
         descripcion: 'Grupo sentado en una mesa larga escucha una presentación en la sala de COSCO Shipping Ports Chancay' },
-      { imagen: 'img/consultoria/scouting-1.jpg', ancho: 1800, alto: 1013, encuadre: '78% 50%', pie: 'Presentación al equipo visitante',
+      { imagen: 'img/consultoria/scouting-1.jpg', ancho: 1800, alto: 1013, encuadre: '78% 50%',
         descripcion: 'Un expositor de pie habla ante el grupo, con Jennyfer Salvo sentada al fondo' },
-      { imagen: 'img/consultoria/scouting-3.jpg', ancho: 1800, alto: 1200, encuadre: '75% 50%', pie: 'Jennyfer Salvo durante la visita',
+      { imagen: 'img/consultoria/scouting-3.jpg', ancho: 1800, alto: 1200, encuadre: '75% 50%',
         descripcion: 'Jennyfer Salvo y otros participantes escuchan alrededor de la mesa' },
     ],
     softLanding: [
-      { imagen: 'img/consultoria/soft-landing-1.jpg', ancho: 1800, alto: 1200, encuadre: '62% 50%', pie: 'Jennyfer Salvo con un producto de betterair',
+      { imagen: 'img/consultoria/soft-landing-1.jpg', ancho: 1800, alto: 1200, encuadre: '62% 50%',
         descripcion: 'Retrato en blanco y negro de Jennyfer Salvo, sonriente, junto a un purificador betterair' },
-      { imagen: 'img/consultoria/soft-landing-2.jpg', ancho: 975, alto: 1300, encuadre: '50% 60%', pie: 'Reuniones entre empresas de Turquía y Chile',
+      { imagen: 'img/consultoria/soft-landing-2.jpg', ancho: 975, alto: 1300, encuadre: '50% 60%',
         descripcion: 'Cuatro personas revisan catálogos y toman notas en una mesa de reuniones' },
-      { imagen: 'img/consultoria/soft-landing-3.jpg', ancho: 975, alto: 1300, encuadre: '50% 50%', pie: 'Encuentro comercial Turquía y Chile',
+      { imagen: 'img/consultoria/soft-landing-3.jpg', ancho: 975, alto: 1300, encuadre: '50% 50%',
         descripcion: 'Jennyfer Salvo y tres participantes posan ante un panel con las banderas de Turquía y Chile' },
     ],
   },

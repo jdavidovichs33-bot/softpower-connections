@@ -56,8 +56,9 @@ main:focus,h1:focus{outline:none}
 
 /* Portadas: el borde de la foto es un aro gigante que sale de la pantalla */
 .hero{--texto:var(--marino);--radio:42vw;--borde:50vw;position:relative;overflow:hidden;background:var(--crema)}
-.hero .ancho{position:relative;z-index:2;display:grid;align-items:center;height:clamp(480px,calc(100svh - 230px),760px)}
-/* La portada ocupa toda la pantalla al abrir: lo que sigue aparece al bajar */
+.hero .ancho{position:relative;z-index:2;display:grid;align-items:center;height:max(480px,calc(100svh - var(--alto-cabecera) - 41px))}
+/* Al abrir una página no se lee el texto que sigue: queda solo una franja de 40px.
+   La portada de inicio ocupa toda la pantalla. */
 .banner .ancho{height:max(480px,calc(100svh - var(--alto-cabecera) - 1px))}
 .hero .texto{container-type:inline-size;width:calc(var(--borde) - max(24px,50vw - 620px) - 4vw);display:grid;gap:28px;justify-items:start}
 .hero h1,.hero .titular{color:var(--texto);font-weight:400;font-size:clamp(36px,min(12.4cqw,10.5svh),84px);line-height:.98;letter-spacing:-.015em}
@@ -85,6 +86,16 @@ main:focus,h1:focus{outline:none}
 .redondo:disabled{opacity:.35;cursor:default}
 
 
+/* Propósito: la misión, la visión y la frase de Jennyfer */
+.proposito{background:var(--marino);color:#fff}
+.proposito .ancho{padding-block:clamp(72px,8.5vw,128px)}
+.rumbo{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(40px,6vw,88px)}
+.rumbo h2{color:#fff;margin-bottom:24px}
+.rumbo p{font-size:clamp(20px,1.7vw,24px);line-height:1.5;max-width:26em;text-wrap:pretty}
+.frase{margin-top:clamp(56px,6.5vw,96px)}
+.frase blockquote{padding:0;color:#fff;font:italic 400 clamp(22px,2.2vw,30px)/1.35 "General Sans",sans-serif;text-wrap:balance}
+.frase figcaption{margin-top:10px;font-size:17px}
+
 /* Las tres áreas */
 .puertas{display:flex;min-height:560px}
 .puertas a{position:relative;overflow:hidden;flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:40px clamp(24px,3vw,44px) 44px;color:var(--texto);text-decoration:none;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
@@ -108,9 +119,16 @@ main:focus,h1:focus{outline:none}
 .clips figcaption{margin-top:12px;font-weight:400;color:var(--marino)}
 blockquote{font-weight:400;font-size:clamp(26px,2.5vw,34px);line-height:1.2;color:var(--marino);padding-block:12px}
 
-.balance{padding-block:clamp(64px,8vw,112px)}
-.balance p{font:400 clamp(28px,3.9vw,54px)/1.16 "Clash Display","General Sans",sans-serif;color:var(--marino);text-wrap:pretty}
-.balance b{font-weight:400;white-space:nowrap}
+.cifras{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(64px,8vw,112px)}
+.cifras dl{margin-top:clamp(28px,3.5vw,48px)}
+.cifras dl div{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:8px 24px;padding:18px 0 20px;border-top:1px solid var(--linea)}
+.cifras dd{flex:none;font:600 clamp(48px,6.2vw,88px)/1 "Clash Display","General Sans",sans-serif;color:var(--marino)}
+.cifras dt{font-size:20px;line-height:1.3;max-width:11em}
+.mapa{display:block;width:100%;max-width:560px;justify-self:end;overflow:visible}
+.mapa path{stroke:var(--marino);stroke-width:1.5}
+.mapa circle{fill:var(--marino);stroke:#fff;stroke-width:2}
+.mapa text{font:500 17px "General Sans",sans-serif;fill:var(--marino)}
+.mapa .siete{font:600 124px "Clash Display","General Sans",sans-serif}
 
 .titulo-filtro{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;margin-bottom:32px}
 .filtro{display:flex;flex-wrap:wrap;gap:8px}
@@ -143,7 +161,9 @@ blockquote{font-weight:400;font-size:clamp(26px,2.5vw,34px);line-height:1.2;colo
 .franja h2,.franja h3{color:#fff}
 .metodo .ancho{padding-block:88px}
 .metodo .intro{margin-bottom:56px}
-.metodo .intro p{font-size:21px;font-weight:400}
+.metodo .cita{color:#fff}
+.metodo .cita blockquote{padding:0;color:inherit;font:italic 400 21px/1.5 "General Sans",sans-serif}
+.metodo .cita figcaption{margin-top:10px;font-size:17px}
 .metodo ol{display:flex;justify-content:center}
 .metodo li{flex:0 1 440px;aspect-ratio:1;border:4px solid #fff;border-radius:50%;display:grid;align-content:center;justify-items:center;text-align:center;gap:10px;padding:4% 5%}
 .metodo li+li{margin-left:-3.5%}
@@ -167,13 +187,20 @@ blockquote{font-weight:400;font-size:clamp(26px,2.5vw,34px);line-height:1.2;colo
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:8px 56px;align-items:start}
 .intro h2{font-size:clamp(38px,5.6vw,76px)}
 .intro p{font-size:20px;line-height:1.5}
+.intro-ancha{grid-template-columns:minmax(0,1fr);gap:24px}
+.intro-ancha p{max-width:none}
 .subtitulo{margin-top:72px;font-size:28px}
-.caminos,.rutas{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px}
-.caminos h3,.rutas h3{font-size:28px;margin-bottom:12px}
-.ruta{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:12px;margin:20px 0;font-weight:400;color:var(--marino)}
-.ruta span{padding:14px 20px;border-radius:999px;background:var(--crema);line-height:1.2;text-align:center}
-.ruta i{position:relative;height:3px;background:var(--c)}
-.ruta i::after{content:"";position:absolute;right:1px;top:-5px;width:13px;height:13px;border:solid var(--c);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.caminos{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px}
+.caminos h3{font-size:28px;margin-bottom:12px}
+.ida-vuelta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;max-width:760px;margin-top:56px}
+.ida-vuelta h3{display:grid;place-items:center;width:136px;padding:0 12px;aspect-ratio:1;border-radius:50%;background:var(--crema);color:var(--marino);font-size:22px;line-height:1.15;text-align:center}
+.ida-vuelta ul{display:grid;gap:22px;text-align:center;line-height:1.3}
+.ida-vuelta li{position:relative;padding-bottom:16px;text-wrap:balance}
+.ida-vuelta li+li{padding:16px 0 0}
+.ida-vuelta li::before{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--c)}
+.ida-vuelta li+li::before{inset:0 0 auto}
+.ida-vuelta li::after{content:"";position:absolute;right:1px;bottom:-5px;width:13px;height:13px;border:solid var(--c);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.ida-vuelta li+li::after{inset:-5px auto auto 1px;transform:rotate(-135deg)}
 .apoyos{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:20px}
 .carrusel{margin:72px 0 40px}
 .carrusel-titulo{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
@@ -185,7 +212,6 @@ blockquote{font-weight:400;font-size:clamp(26px,2.5vw,34px);line-height:1.2;colo
 .carrusel ul::-webkit-scrollbar{display:none}
 .carrusel li{--alto:clamp(330px,42vw,560px);flex:none;width:min(var(--alto)*var(--r),100% - var(--sale));scroll-snap-align:start}
 .carrusel img{width:100%;height:var(--alto);object-fit:cover}
-.carrusel p{margin-top:12px;font-size:16px}
 
 /* Contacto */
 .contacto{background:var(--marino);color:#fff}
@@ -234,12 +260,16 @@ dialog .lista li::before{top:12px;border-color:var(--celeste)}
   .menu a:nth-child(3){width:84px}
   .menu a:nth-child(4){width:90px}
 
-  .puertas{flex-direction:column}
-  .puertas a{flex:none;min-height:270px;padding-block:36px}
-  .puertas p{max-width:24em}
-  .puertas a{padding-right:118px}
-  .puertas span{width:190px;height:190px;right:-80px;top:-60px}
+  .puertas a{padding-inline:22px}
+  .puertas h2{font-size:clamp(20px,3.3vw,30px)}
+  .puertas p{font-size:18px}
+  .puertas span{width:300px;height:300px;right:-90px;top:-100px}
   .intro,.contacto .ancho{grid-template-columns:minmax(0,1fr);gap:24px}
+  .cifras{grid-template-columns:minmax(0,1fr)}
+  .cifras dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+  .cifras dl div{flex-direction:column-reverse;gap:6px}
+  .cifras dd{font-size:clamp(38px,5.8vw,52px)}
+  .mapa{justify-self:center}
   .contacto .ancho{gap:40px;padding-block:72px}
   .trayectoria{grid-template-columns:1fr 1fr;gap:36px 24px;padding-block:56px 64px}
   .mitades>div,.mitades.al-reves>div{padding:48px 28px}
@@ -261,8 +291,8 @@ dialog .lista li::before{top:12px;border-color:var(--celeste)}
   .menu a{font-size:14px;line-height:1.15;padding:8px 0 5px;min-height:44px;display:flex;align-items:center}
   .seccion{padding-block:64px}
   /* en el celular el aro corta la foto por arriba */
-  .hero{--radio:125vw;--foto:350px;padding-bottom:var(--foto)}
-  .banner{--foto:max(350px,calc(100svh - var(--alto-cabecera) - 385px))}
+  .hero{--radio:125vw;--foto:max(350px,calc(100svh - var(--alto-cabecera) - 375px));padding-bottom:var(--foto)}
+  .banner{--foto:max(350px,calc(100svh - var(--alto-cabecera) - 305px))}
   .hero .ancho,.banner .ancho{height:auto;padding-block:40px 44px}
   .hero .texto{width:100%;gap:22px}
   .hero h1,.hero .titular{font-size:clamp(38px,11.4vw,64px)}
@@ -270,22 +300,33 @@ dialog .lista li::before{top:12px;border-color:var(--celeste)}
   .hero-foto{inset-block:auto 0;height:var(--foto);left:0;clip-path:circle(var(--radio) at 50% var(--radio))}
   .arco{top:auto;bottom:calc(var(--foto) - var(--radio)*2);left:calc(50% - var(--radio));transform:rotate(90deg)}
   .banner{display:flow-root}
-  .formatos,.mitades,.caminos,.rutas,.apoyos,.clips{grid-template-columns:minmax(0,1fr)}
+  .rumbo,.formatos,.mitades,.caminos,.apoyos,.clips{grid-template-columns:minmax(0,1fr)}
   .mitades.al-reves>img{order:0}
   .mitades>img{min-height:0;height:420px}
   .mitades>div,.mitades.al-reves>div{padding:36px 24px 56px}
   .formatos{gap:40px}
-  .caminos,.rutas{gap:40px;margin-top:40px}
+  .caminos{gap:40px;margin-top:40px}
   .speakers{grid-template-columns:1fr 1fr;gap:28px 4px}
   .speakers strong{font-size:17px}
   dialog[open]{grid-template-columns:minmax(0,1fr)}
   dialog>img{height:260px;object-position:50% 15%}
   dialog>div{padding:28px 24px}
 }
+/* Los bloques de color son verticales; solo en el celular van uno sobre otro */
+@media(max-width:600px){
+  .ida-vuelta{gap:12px;margin-top:40px}
+  .ida-vuelta h3{width:92px;font-size:17px}
+  .ida-vuelta ul{font-size:16px}
+  .cifras dl{display:block}
+  .cifras dd{font-size:clamp(48px,14.5vw,72px)}
+  .puertas{flex-direction:column}
+  .puertas a{flex:none;min-height:270px;padding:36px 118px 36px 24px}
+  .puertas h2{font-size:30px}
+  .puertas p{font-size:21px;max-width:24em}
+  .puertas span{width:190px;height:190px;right:-80px;top:-60px}
+}
 @media(max-width:350px){
   .carrusel ul{--sale:16px}
-  .ruta{gap:8px}
-  .ruta span{padding:12px 13px;font-size:15px}
   .ancho{width:calc(100% - 32px)}
   .menu{gap:4px}
   .menu a{font-size:13px}

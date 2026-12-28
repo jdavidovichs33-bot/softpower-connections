@@ -66,7 +66,7 @@ document.querySelectorAll('[data-fotos]').forEach((carrusel) => {
   const lista = carrusel.querySelector('ul');
   const botones = [...carrusel.querySelectorAll('[data-paso]')];
   lista.innerHTML = CONTENIDO.fotos[carrusel.dataset.fotos].map((f) =>
-    `<li style="--r:${f.ancho / f.alto}"><img src="${escapar(f.imagen)}" alt="${escapar(f.descripcion)}" loading="lazy" width="${+f.ancho}" height="${+f.alto}" style="object-position:${escapar(f.encuadre)}"><p>${escapar(f.pie)}</p></li>`).join('');
+    `<li style="--r:${f.ancho / f.alto}"><img src="${escapar(f.imagen)}" alt="${escapar(f.descripcion)}" loading="lazy" width="${+f.ancho}" height="${+f.alto}" style="object-position:${escapar(f.encuadre)}"></li>`).join('');
   const fin = () => lista.scrollWidth - lista.clientWidth;
   const revisar = () => {
     botones[0].disabled = lista.scrollLeft < 4;
@@ -168,7 +168,7 @@ $('formulario').onsubmit = async (e) => {
     mal.focus();
     return;
   }
-  if (!CONTENIDO.destinoFormulario) {
+  if (!CONTENIDO.claveFormulario) {
     estado.textContent = 'El formulario aún no está conectado a un correo. Tu mensaje no se envió.';
     return;
   }
@@ -176,16 +176,26 @@ $('formulario').onsubmit = async (e) => {
   boton.disabled = true;
   estado.textContent = 'Enviando…';
   try {
-    const r = await fetch(CONTENIDO.destinoFormulario, {
+    const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ nombre: f.nombre.value, correo: f.correo.value, comentario: f.comentario.value }),
+      body: JSON.stringify({
+        access_key: CONTENIDO.claveFormulario,
+        subject: `Nuevo contacto desde el sitio: ${f.nombre.value.trim()}`,
+        from_name: 'Sitio SoftPower Connections',
+        replyto: f.correo.value.trim(),
+        botcheck: f.botcheck.checked,
+        Nombre: f.nombre.value.trim(),
+        Correo: f.correo.value.trim(),
+        Comentario: f.comentario.value.trim(),
+      }),
     });
-    if (!r.ok) throw new Error(r.status);
+    const respuesta = await r.json();
+    if (!r.ok || !respuesta.success) throw new Error(r.status);
     f.reset();
     estado.textContent = 'Recibimos tu mensaje. Te responderemos por correo.';
   } catch {
-    estado.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';
+    estado.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbenos a comunicaciones@softpower.cl.';
   }
   boton.disabled = false;
 };
