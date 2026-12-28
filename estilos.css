@@ -57,10 +57,12 @@ main:focus,h1:focus{outline:none}
 /* Portadas: el borde de la foto es un aro gigante que sale de la pantalla */
 .hero{--texto:var(--marino);--radio:42vw;--borde:50vw;position:relative;overflow:hidden;background:var(--crema)}
 .hero .ancho{position:relative;z-index:2;display:grid;align-items:center;height:clamp(480px,calc(100svh - 230px),760px)}
+/* La portada ocupa toda la pantalla al abrir: lo que sigue aparece al bajar */
+.banner .ancho{height:max(480px,calc(100svh - var(--alto-cabecera) - 1px))}
 .hero .texto{container-type:inline-size;width:calc(var(--borde) - max(24px,50vw - 620px) - 4vw);display:grid;gap:28px;justify-items:start}
 .hero h1,.hero .titular{color:var(--texto);font-weight:400;font-size:clamp(36px,min(12.4cqw,10.5svh),84px);line-height:.98;letter-spacing:-.015em}
 .hero p{color:var(--texto);font-size:22px;font-weight:400;line-height:1.42;max-width:25em}
-.hero-foto{position:absolute;z-index:0;top:0;bottom:0;left:var(--borde);right:0;clip-path:circle(var(--radio) at var(--radio) 50%)}
+.hero-foto{position:absolute;z-index:0;inset-block:max(0px,50% - var(--radio));left:var(--borde);right:0;clip-path:circle(var(--radio) at var(--radio) 50%)}
 .hero-foto img{width:100%;height:100%;object-fit:cover}
 .arco{position:absolute;z-index:1;left:var(--borde);top:50%;width:calc(var(--radio)*2);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
 .arco svg{display:block;width:100%;height:100%;overflow:visible}
@@ -259,13 +261,14 @@ dialog .lista li::before{top:12px;border-color:var(--celeste)}
   .menu a{font-size:14px;line-height:1.15;padding:8px 0 5px;min-height:44px;display:flex;align-items:center}
   .seccion{padding-block:64px}
   /* en el celular el aro corta la foto por arriba */
-  .hero{--radio:125vw;padding-bottom:350px}
-  .hero .ancho{height:auto;padding-block:40px 44px}
+  .hero{--radio:125vw;--foto:350px;padding-bottom:var(--foto)}
+  .banner{--foto:max(350px,calc(100svh - var(--alto-cabecera) - 385px))}
+  .hero .ancho,.banner .ancho{height:auto;padding-block:40px 44px}
   .hero .texto{width:100%;gap:22px}
   .hero h1,.hero .titular{font-size:clamp(38px,11.4vw,64px)}
   .hero p{font-size:20px}
-  .hero-foto{top:auto;height:350px;left:0;clip-path:circle(var(--radio) at 50% var(--radio))}
-  .arco{top:auto;bottom:calc(350px - var(--radio)*2);left:calc(50% - var(--radio));transform:rotate(90deg)}
+  .hero-foto{inset-block:auto 0;height:var(--foto);left:0;clip-path:circle(var(--radio) at 50% var(--radio))}
+  .arco{top:auto;bottom:calc(var(--foto) - var(--radio)*2);left:calc(50% - var(--radio));transform:rotate(90deg)}
   .banner{display:flow-root}
   .formatos,.mitades,.caminos,.rutas,.apoyos,.clips{grid-template-columns:minmax(0,1fr)}
   .mitades.al-reves>img{order:0}
